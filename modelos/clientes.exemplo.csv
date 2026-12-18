@@ -1,0 +1,6 @@
+cliente,grupo,google_ads_ids,meta_ads_ids,ativo,contrata_google
+Loja Exemplo,Time A,123-456-7890,act_111111111111111,sim,sim
+Clínica Modelo,Time A,,act_222222222222222,sim,não
+Construtora Fictícia,Time B,9876543210;1112223334,,sim,sim
+Padaria Teste,Time B,,,sim,
+Cliente Pausado,Time C,5556667778,act_333333333333333,não,sim

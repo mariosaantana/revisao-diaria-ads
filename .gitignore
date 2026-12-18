@@ -1,0 +1,9 @@
+# Dados de quem usa
+config.env
+*.local.env
+clientes.csv
+prompt.final.md
+painel/data.json
+
+__pycache__/
+.DS_Store

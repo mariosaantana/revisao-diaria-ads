@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" font-family="Inter, Arial, sans-serif">
+  <rect width="880" height="220" rx="16" fill="#4fb3e8"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b2a44"/></marker></defs>
+  <g fill="#ffffff"><rect x="24" y="70" width="170" height="80" rx="12"/></g>
+  <text x="40" y="102" font-size="17" font-weight="700" fill="#10223a">Fonte de clientes</text>
+  <text x="40" y="126" font-size="13" fill="#5a6b80">ClickUp · Sheets · CSV</text>
+  <line x1="200" y1="110" x2="240" y2="110" stroke="#0b2a44" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="248" y="62" width="200" height="96" rx="12" fill="#10223a"/>
+  <text x="264" y="98" font-size="17" font-weight="700" fill="#ffffff">Agente coordenador</text>
+  <text x="264" y="122" font-size="13" fill="#c9d6e3">distribui, cruza e prioriza</text>
+  <line x1="454" y1="110" x2="494" y2="72" stroke="#0b2a44" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="454" y1="110" x2="494" y2="148" stroke="#0b2a44" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="500" y="30" width="180" height="70" rx="12" fill="#ffffff"/>
+  <rect x="516" y="52" width="22" height="22" rx="6" fill="#3b7ddd"/><text x="522" y="68" font-size="13" font-weight="700" fill="#fff">G</text>
+  <text x="546" y="69" font-size="16" font-weight="700" fill="#10223a">Agente Google</text>
+  <rect x="500" y="120" width="180" height="70" rx="12" fill="#ffffff"/>
+  <rect x="516" y="142" width="22" height="22" rx="6" fill="#7a4fd6"/><text x="521" y="158" font-size="13" font-weight="700" fill="#fff">M</text>
+  <text x="546" y="159" font-size="16" font-weight="700" fill="#10223a">Agente Meta</text>
+  <line x1="686" y1="66" x2="724" y2="104" stroke="#0b2a44" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="686" y1="154" x2="724" y2="116" stroke="#0b2a44" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="730" y="70" width="130" height="80" rx="12" fill="#ffffff"/>
+  <text x="746" y="102" font-size="17" font-weight="700" fill="#10223a">Painel</text>
+  <text x="746" y="126" font-size="13" fill="#d9480f">+ resumo do dia</text>
+</svg>
