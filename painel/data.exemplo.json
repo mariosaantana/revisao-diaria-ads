@@ -1,0 +1,135 @@
+{
+ "gerado": "18/12/2026 12:00",
+ "janela": "11/12 a 17/12",
+ "fonte": "Planilha",
+ "grupo_rotulo": "Time",
+ "rows": [
+  {
+   "c": "Clínica Modelo",
+   "sq": "Time A",
+   "lv": "critico",
+   "g": null,
+   "m": {
+    "lv": "critico",
+    "al": [
+     "Conta com pagamento pendente (bloqueada)"
+    ],
+    "s7": 210.0,
+    "s30": 900.0,
+    "ld": 14,
+    "cpl": 15.0,
+    "saldo": null,
+    "pg": "Cartão *1234",
+    "on": 2
+   }
+  },
+  {
+   "c": "Loja Exemplo",
+   "sq": "Time A",
+   "lv": "critico",
+   "g": {
+    "lv": "critico",
+    "al": [
+     "Saldo para menos de 1 dia (R$ 90.00)"
+    ],
+    "s7": 840.0,
+    "sm": 2040.0,
+    "saldo": 90.0,
+    "pg": "Pré-pago",
+    "on": 2,
+    "bad": 0
+   },
+   "m": {
+    "lv": "critico",
+    "al": [
+     "Saldo pré-pago esgotado"
+    ],
+    "s7": 420.0,
+    "s30": 1800.0,
+    "ld": 14,
+    "cpl": 30.0,
+    "saldo": 0.5,
+    "pg": "Pré-pago",
+    "on": 4
+   }
+  },
+  {
+   "c": "Ótica Suspensa",
+   "sq": "Time C",
+   "lv": "critico",
+   "g": {
+    "lv": "critico",
+    "al": [
+     "Conta suspensa"
+    ],
+    "s7": 0.0,
+    "sm": 0.0,
+    "saldo": null,
+    "pg": "—",
+    "on": 0,
+    "bad": 0
+   },
+   "m": null
+  },
+  {
+   "c": "Padaria Teste",
+   "sq": "Time B",
+   "lv": "atencao",
+   "g": {
+    "lv": "atencao",
+    "al": [
+     "Saldo para ~2.5 dias (R$ 100.00)"
+    ],
+    "s7": 280.0,
+    "sm": 680.0,
+    "saldo": 100.0,
+    "pg": "Pré-pago",
+    "on": 1,
+    "bad": 0
+   },
+   "m": {
+    "lv": "atencao",
+    "al": [
+     "R$ 350 gastos em 7 dias sem nenhum lead/conversa"
+    ],
+    "s7": 350.0,
+    "s30": 1500.0,
+    "ld": 0,
+    "cpl": null,
+    "saldo": null,
+    "pg": "Cartão *9876",
+    "on": 1
+   }
+  },
+  {
+   "c": "Construtora Fictícia",
+   "sq": "Time B",
+   "lv": "aviso",
+   "g": {
+    "lv": "aviso",
+    "al": [
+     "Nenhuma campanha ativa (cliente tem outra conta rodando)"
+    ],
+    "s7": 560.0,
+    "sm": 1360.0,
+    "saldo": null,
+    "pg": "Cartão / sem orçamento de conta",
+    "on": 1,
+    "bad": 0
+   },
+   "m": null
+  }
+ ],
+ "pul": [
+  [
+   "Clínica Modelo",
+   "Google: conta não encontrada pelo nome"
+  ],
+  [
+   "Cliente Sem Conta (5556667778)",
+   "Google: ID informado sem acesso no conector"
+  ]
+ ],
+ "meta_sem_conta": 3,
+ "meta_erro": null
+}

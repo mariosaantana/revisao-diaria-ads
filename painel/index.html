@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão Diária Google + Meta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Painel da revisão diária. Lê data.json (gerado pelo agente coordenador) da mesma pasta. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mut:light-dark(#5a6b80,#93a6bb);--line:light-dark(#e2e8f0,#1f3349);--card:light-dark(#f5f8fb,#112238);--sky:light-dark(#4fb3e8,#1d5f86);--skyink:light-dark(#0b2a44,#eaf6ff);--or:#ff7a1a;--cr:light-dark(#d9480f,#ff8a4c);--at:light-dark(#b7791f,#f2b84b);--av:light-dark(#4a6fa5,#8fb4e8);--ok:light-dark(#2f855a,#5fd39a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:24px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+
+.hero{background:var(--sky);color:var(--skyink)}
+.hero h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch}
+.hero .sub{margin:12px 0 0;max-width:62ch;opacity:.9}
+.flow{display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:28px}
+.node{background:light-dark(#ffffffe6,#0b1726cc);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px -14px #0b2a4488}
+.node b{display:block;font-family:Outfit,sans-serif;font-size:17px}.node small{color:var(--mut);font-size:13px;display:block}
+.node .n{font-family:Outfit,sans-serif;font-size:30px;font-weight:700;line-height:1.1;margin-top:4px}
+.node.coord{background:var(--ink);color:var(--bg)}.node.coord small{color:inherit;opacity:.75}
+.agents{display:grid;gap:10px}
+.arrow{width:28px;height:2px;background:currentColor;position:relative;opacity:.7}.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font:700 12px Outfit,sans-serif;color:#fff;vertical-align:-4px;margin-right:6px}
+.cg{background:#3b7ddd}.cm{background:#7a4fd6}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);margin:2px auto}}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--mut);font-size:13px}.kpi .v{font:700 clamp(24px,3vw,32px)/1.1 Outfit,sans-serif;white-space:nowrap;margin-top:4px}
+.kpi .d{font-size:13px;color:var(--mut)}
+
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.acts li{border-left:4px solid var(--cr);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px}
+.acts li.at{border-color:var(--at)}.acts b{font-family:Outfit,sans-serif;font-size:17px}.acts span{display:block;color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mx td.num{font:600 18px Outfit,sans-serif}
+
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:4px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:8px 12px;border-radius:9px;font-size:14px;min-height:28px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+input[type=search]{font:16px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:200px;flex:1;max-width:320px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-critico{background:color-mix(in srgb,var(--cr) 16%,transparent);color:var(--cr)}
+.p-atencao{background:color-mix(in srgb,var(--at) 18%,transparent);color:var(--at)}
+.p-aviso{background:color-mix(in srgb,var(--av) 16%,transparent);color:var(--av)}
+.p-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.al{margin:4px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
+.al li::before{content:"• "}
+.na{color:var(--mut);font-size:13px}
+td.cl b{font-weight:600}td.cl small{color:var(--mut)}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+
+details{background:var(--card);border-radius:12px;padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+.cols{columns:3 240px;font-size:14px;margin-top:10px}.cols div{break-inside:avoid;margin-bottom:6px}
+.foot{color:var(--mut);font-size:13px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <h1 id="headline">Revisão diária Google Ads + Meta Ads</h1>
+  <p class="sub" id="sub"></p>
+  <div class="flow" aria-label="Fluxo dos agentes">
+    <div class="node"><b id="fFonte">Fonte de clientes</b><small id="fFonteS">clientes ativos</small><div class="n" id="fClick">—</div></div>
+    <div class="arrow"></div>
+    <div class="node coord"><b>Agente coordenador</b><small>distribui as contas, cruza as duas frentes e prioriza</small><div class="n" id="fCoord">—</div></div>
+    <div class="arrow"></div>
+    <div class="agents">
+      <div class="node"><b><span class="chip cg">G</span>Agente Google Ads</b><small id="fGs"></small><div class="n" id="fG">—</div></div>
+      <div class="node"><b><span class="chip cm">M</span>Agente Meta Ads</b><small id="fMs"></small><div class="n" id="fM">—</div></div>
+    </div>
+    <div class="arrow"></div>
+    <div class="node"><b>Painel de alertas</b><small>precisam de ação hoje</small><div class="n" id="fOut" style="color:var(--cr)">—</div></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-bottom:8px"><div class="wrap kpis" id="kpis"></div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>Ações prioritárias do dia</h2><ul class="acts" id="acts"></ul></div>
+  <div><h2 id="hGrupo">Por grupo</h2><div class="scroll"><table class="mx" id="mx"></table></div>
+  <p style="color:var(--mut);font-size:13px;margin-top:10px">Nível geral = o pior entre Google e Meta.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Revisão por cliente</h2>
+  <div class="bar">
+    <div class="seg" id="fSq" role="group" aria-label="Grupo"></div>
+    <div class="seg" id="fLv" role="group" aria-label="Nível"></div>
+    <div class="seg" id="fCh" role="group" aria-label="Canal"></div>
+    <input type="search" id="q" placeholder="Buscar cliente" aria-label="Buscar cliente">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="scroll"><table class="stack" id="tb"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Fora da revisão</h2>
+  <div id="pul"></div>
+  <p class="foot" id="foot"></p>
+</div></section>
+
+<script>
+{
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(run).catch(()=>{document.getElementById('headline').textContent='Não foi possível carregar os dados da revisão';document.getElementById('sub').textContent='Tente recarregar a página. Se continuar, a rotina diária pode ter falhado.'});
+function run(D){
+const R=D.rows, O={critico:0,atencao:1,aviso:2,ok:3}, L={critico:'Crítico',atencao:'Atenção',aviso:'Aviso',ok:'OK'};
+const GR=D.grupo_rotulo||'Grupo';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v==null||!isFinite(v)?'—':'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+const brl2=v=>v==null||!isFinite(v)?'—':'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+const G=R.filter(r=>r.g), M=R.filter(r=>r.m);
+const cnt=k=>R.filter(r=>r.lv===k).length;
+const sG=G.reduce((a,r)=>a+r.g.s7,0), sGm=G.reduce((a,r)=>a+r.g.sm,0), sM=M.reduce((a,r)=>a+r.m.s7,0), ldM=M.reduce((a,r)=>a+r.m.ld,0);
+const isDry=t=>/esgotado|menos de 1 dia/i.test(t);
+const dryG=G.filter(r=>r.g.al.some(isDry)), dryM=M.filter(r=>r.m.al.some(isDry));
+const block=M.filter(r=>r.m.al.some(t=>/bloqueada|carência/.test(t)));
+const nocamp=R.filter(r=>(r.g&&r.g.al.some(t=>t==='Nenhuma campanha ativa'))||(r.m&&r.m.al.some(t=>t.startsWith('Nenhuma campanha ativa'))));
+const soon=R.filter(r=>[r.g,r.m].some(x=>x&&x.al.some(t=>/Saldo para ~/.test(t))));
+const cplUp=M.filter(r=>r.m.al.some(t=>/Custo por lead subiu/.test(t)));
+
+const dryN=new Set([...dryG,...dryM].map(r=>r.c)).size;
+$('headline').textContent=cnt('critico')?`${cnt('critico')} clientes precisam de ação hoje`+(dryN>cnt('critico')/2?', a maioria por saldo':''):'Nenhum cliente crítico hoje';
+$('sub').textContent=`Os agentes revisaram ${R.length} clientes ativos que rodam anúncio (${G.length} no Google, ${M.length} no Meta, ${R.filter(r=>r.g&&r.m).length} nos dois). Gerado em ${D.gerado}, janela de 7 dias de ${D.janela}.`+(D.meta_erro?' Atenção: o agente Meta falhou nesta execução.':'');
+$('fFonte').textContent=D.fonte||'Fonte de clientes';$('fFonteS').textContent='clientes ativos, por '+GR.toLowerCase();
+$('fClick').textContent=R.length+new Set(D.pul.map(p=>p[0]).filter(c=>!R.some(r=>r.c===c))).size;
+$('fCoord').textContent=R.length+' clientes';
+$('fG').textContent=G.length+' clientes';$('fGs').textContent=`${G.filter(r=>r.g.lv==='critico').length} críticos · ${brl(sG)} em 7 dias`;
+$('fM').textContent=M.length+' clientes';$('fMs').textContent=`${M.filter(r=>r.m.lv==='critico').length} críticos · ${ldM} leads em 7 dias`;
+$('fOut').textContent=cnt('critico')+cnt('atencao');
+$('hGrupo').textContent='Por '+GR.toLowerCase();
+
+$('kpis').innerHTML=[
+ ['Crítico',cnt('critico'),'parado ou para em menos de 1 dia','var(--cr)'],
+ ['Atenção',cnt('atencao'),'saldo para 1 a 3 dias, sem leads','var(--at)'],
+ ['Aviso',cnt('aviso'),'anúncio reprovado, custo por lead subindo','var(--av)'],
+ ['OK',cnt('ok'),'rodando sem alerta','var(--ok)'],
+ ['Gasto Google 7 dias',brl(sG),'mês: '+brl(sGm),''],
+ ['Gasto Meta 7 dias',brl(sM),`${ldM} leads · CPL médio ${ldM?brl2(sM/ldM):'—'}`,'']
+].map(([t,v,d,c])=>`<div class="kpi"><small>${t}</small><div class="v" style="color:${c||'inherit'}">${v}</div><div class="d">${d}</div></div>`).join('');
+
+const names=a=>a.map(r=>esc(r.c)).join(', ');
+const acts=[
+ [`Recarregar saldo no Google: ${dryG.length} clientes`,names(dryG),''],
+ [`Recarregar saldo no Meta: ${dryM.length} clientes`,names(dryM),''],
+ [`Regularizar pagamento no Meta: ${block.length} contas`,block.map(r=>esc(r.c)+' ('+esc(r.m.al.find(t=>/bloqueada|carência/.test(t)).replace('Conta ','').toLowerCase())+')').join(', '),''],
+ [`Sem campanha ativa (gastavam até pouco tempo): ${nocamp.length}`,names(nocamp),''],
+ [`Saldo acabando em 1 a 3 dias: ${soon.length}`,names(soon),'at'],
+ [`Custo por lead subiu mais de 50% no Meta: ${cplUp.length}`,names(cplUp),'at']
+].filter(a=>a[1]);
+$('acts').innerHTML=acts.length?acts.map(([t,s,c])=>`<li class="${c}"><b>${t}</b><span>${s}</span></li>`).join(''):'<li class="at"><b>Nada urgente hoje</b></li>';
+
+const SQ=[...new Set(R.map(r=>r.sq))].sort((a,b)=>(a==='Sem grupo')-(b==='Sem grupo')||a.localeCompare(b,'pt-BR'));
+$('mx').innerHTML='<thead><tr><th>'+esc(GR)+'</th>'+['critico','atencao','aviso','ok'].map(k=>`<th class="num">${L[k]}</th>`).join('')+'<th class="num">Total</th></tr></thead><tbody>'+
+ SQ.map(s=>{const rs=R.filter(r=>r.sq===s);return `<tr><td><b>${esc(s)}</b></td>`+['critico','atencao','aviso','ok'].map(k=>`<td class="num" style="color:var(--${k==='critico'?'cr':k==='atencao'?'at':k==='aviso'?'av':'ok'})">${rs.filter(r=>r.lv===k).length}</td>`).join('')+`<td class="num">${rs.length}</td></tr>`}).join('')+'</tbody>';
+
+const st={sq:'Todos',lv:'Todos',ch:'Todos',q:''};
+try{const s=JSON.parse(localStorage.getItem('rd-filtros')||'{}');Object.assign(st,s,{q:''});if(!SQ.includes(st.sq))st.sq='Todos'}catch(e){}
+const seg=(id,key,opts,lab)=>{const el=$(id);el.innerHTML=opts.map(o=>`<button type="button" data-v="${esc(o)}" aria-pressed="${st[key]===o}">${esc(lab?lab(o):o)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('rd-filtros',JSON.stringify({sq:st.sq,lv:st.lv,ch:st.ch}))}catch(e){}draw()}};
+seg('fSq','sq',['Todos',...SQ],o=>o==='Todos'?'Todos':o);
+seg('fLv','lv',['Todos','critico','atencao','aviso','ok'],o=>o==='Todos'?'Todos os níveis':L[o]);
+seg('fCh','ch',['Todos','Google','Meta','Ambos'],o=>o==='Todos'?'Todos os canais':o==='Ambos'?'Google e Meta':o);
+$('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();draw()};
+
+const side=x=>{if(!x)return '<span class="na">não roda</span>';
+ return `<span class="pill p-${x.lv}">${L[x.lv]}</span>`+(x.al.length?`<ul class="al">${x.al.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')};
+function draw(){
+ const rs=R.filter(r=>(st.sq==='Todos'||r.sq===st.sq)&&(st.lv==='Todos'||r.lv===st.lv)&&
+  (st.ch==='Todos'||(st.ch==='Google'&&r.g)||(st.ch==='Meta'&&r.m)||(st.ch==='Ambos'&&r.g&&r.m))&&(!st.q||r.c.toLowerCase().includes(st.q)));
+ $('cnt').textContent=rs.length+' de '+R.length+' clientes';
+ $('tb').innerHTML='<thead><tr><th>Cliente</th><th>Geral</th><th>Google Ads</th><th>Meta Ads</th><th class="num">Gasto 7d Google</th><th class="num">Saldo Google</th><th class="num">Gasto 7d Meta</th><th class="num">Leads 7d</th><th class="num">CPL</th><th class="num">Saldo Meta</th></tr></thead><tbody>'+
+ (rs.length?rs.map(r=>`<tr><td class="cl"><b>${esc(r.c)}</b><br><small>${esc(GR)}: ${esc(r.sq)}</small></td><td><span class="pill p-${r.lv}">${L[r.lv]}</span></td><td>${side(r.g)}</td><td>${side(r.m)}</td>`+
+  `<td class="num">${r.g?brl(r.g.s7):''}</td><td class="num">${r.g?(r.g.saldo==null?esc(r.g.pg.includes('sem limite')?'Faturado':r.g.pg):brl2(r.g.saldo)):''}</td>`+
+  `<td class="num">${r.m?brl(r.m.s7):''}</td><td class="num">${r.m?r.m.ld:''}</td><td class="num">${r.m&&r.m.cpl!=null?brl2(r.m.cpl):''}</td><td class="num">${r.m?(r.m.saldo==null?esc(r.m.pg):brl2(r.m.saldo)):''}</td></tr>`).join('')
+  :'<tr><td colspan="10" class="na">Nenhum cliente com esses filtros.</td></tr>')+'</tbody>';
+}
+draw();
+
+const noAcc=new Set(D.pul.filter(p=>p[1].includes('sem permissão')).map(p=>p[0]));
+const grp={};D.pul.filter(([c,m])=>!(noAcc.has(c)&&m.startsWith('Meta: sem campanha'))).forEach(([c,m])=>(grp[m]=grp[m]||[]).push(c));
+const order=['Google: contrata Google Ads, mas sem campanha/gasto em 30 dias','Meta: conta sem permissão de leitura no conector','Google: ID informado sem acesso no conector','Google: conta não encontrada pelo nome','Meta: sem campanha ativa nem gasto em 30 dias','Google: não roda Google Ads'];
+$('pul').innerHTML=order.filter(k=>grp[k]).map((k,i)=>`<details ${i<2?'open':''}><summary>${esc(k)} (${grp[k].length})</summary><div class="cols">${grp[k].map(c=>`<div>${esc(c)}</div>`).join('')}</div></details>`).join('')||'<p class="na">Nenhum cliente ficou de fora.</p>';
+$('foot').textContent=(D.meta_sem_conta?`Outros ${D.meta_sem_conta} clientes não têm conta Meta identificada pelo nome nas contas acessíveis; informe o ID da conta na planilha para cruzar com certeza. `:'')+'Nada foi alterado nas contas, na fonte de clientes ou nas campanhas.';
+}
+}
+</script>
+</body>
+</html>
